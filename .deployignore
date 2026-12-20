@@ -19,3 +19,4 @@ phpcs.xml
 playwright.config.js
 playwright.setup.js
 phpunit.xml
+e2e
