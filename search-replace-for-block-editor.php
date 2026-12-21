@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: Search and Replace for Block Editor
- * Plugin URI:  https://github.com/badasswp/search-replace-for-block-editor
+ * Plugin URI:  https://github.com/aw-ng/search-replace-for-block-editor
  * Description: Search and Replace text within the Block Editor.
  * Version:     1.12.1
  * Author:      badasswp

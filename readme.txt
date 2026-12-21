@@ -51,7 +51,7 @@ You can also <strong>select text</strong> on your Block Editor and <strong>use t
 
 The Search & Replace for Block Editor plugin is built to work right out of the box. Simply install, activate and start using.
 
-Want to add your personal touch? All of our documentation can be found [here](https://github.com/badasswp/search-replace-for-block-editor). You can override the plugin's behaviour with custom logic of your own using [hooks](https://github.com/badasswp/search-replace-for-block-editor?tab=readme-ov-file#hooks).
+Want to add your personal touch? All of our documentation can be found [here](https://github.com/aw-ng/search-replace-for-block-editor). You can override the plugin's behaviour with custom logic of your own using [hooks](https://github.com/aw-ng/search-replace-for-block-editor?tab=readme-ov-file#hooks).
 
 == Screenshots ==
 
@@ -207,6 +207,6 @@ Want to add your personal touch? All of our documentation can be found [here](ht
 
 == Contribute ==
 
-If you'd like to contribute to the development of this plugin, you can find it on [GitHub](https://github.com/badasswp/search-replace-for-block-editor).
+If you'd like to contribute to the development of this plugin, you can find it on [GitHub](https://github.com/aw-ng/search-replace-for-block-editor).
 
 To build, clone repo and run `npm install && npm run build`
