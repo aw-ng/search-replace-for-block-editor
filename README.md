@@ -1,7 +1,7 @@
 # search-replace-for-block-editor
 Search and Replace text within the Block Editor quickly and easily.
 
-<img width="446" alt="search-replace-for-block-editor" src="https://github.com/aw-ng/search-and-replace/assets/149586343/c3febf99-e9db-4b7b-82fd-c01e5428123a">
+<img width="446" alt="Search & Replace for Block Editor" src="https://github.com/user-attachments/assets/62b4f7db-c5c1-4cf6-a38a-abcef8742a98" />
 
 ## Download
 
