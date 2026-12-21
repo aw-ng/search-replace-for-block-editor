@@ -1,6 +1,84 @@
 import { addAction, addFilter } from '@wordpress/hooks';
 
 /**
+ * Replace Table Attribute.
+ *
+ * This function replaces the text of a Table block attribute
+ * i.e. the content of each cell (head, body & foot) or the caption,
+ * and leaves the structure of the attribute untouched.
+ *
+ * @since 1.12.1
+ *
+ * @param {any}      oldAttr                    Old Attribute.
+ * @param {RegExp}   pattern                    Search pattern.
+ * @param {Function} handleAttributeReplacement Handle Attribute Replacement.
+ *
+ * @return {Object} New Attribute & its changed status.
+ */
+const replaceTableAttribute = (
+	oldAttr: any,
+	pattern: RegExp,
+	handleAttributeReplacement: () => string
+): { newAttr: any; isChanged: boolean } => {
+	let isChanged: boolean = false;
+
+	/**
+	 * Replace Text.
+	 *
+	 * @param {any} text Rich text i.e. HTML string or RichTextData.
+	 * @return {any} Replaced HTML string or the untouched text.
+	 */
+	const replaceText = ( text: any ): any => {
+		// Bail out, if not rich text.
+		if (
+			'string' !== typeof text &&
+			'function' !== typeof text?.toHTMLString
+		) {
+			return text;
+		}
+
+		const oldText: string = String( text );
+		const newText: string = oldText.replace(
+			pattern,
+			handleAttributeReplacement
+		);
+
+		if ( newText === oldText ) {
+			return text;
+		}
+
+		isChanged = true;
+
+		return newText;
+	};
+
+	// Caption.
+	if ( ! Array.isArray( oldAttr ) ) {
+		const newCaption = replaceText( oldAttr );
+
+		return { newAttr: newCaption, isChanged };
+	}
+
+	// Head, Body & Foot.
+	const newAttr = oldAttr.map( ( row: any ) => {
+		if ( ! Array.isArray( row?.cells ) ) {
+			return row;
+		}
+
+		return {
+			...row,
+			cells: row.cells.map( ( cell: any ) => {
+				const content = replaceText( cell?.content );
+
+				return content === cell?.content ? cell : { ...cell, content };
+			} ),
+		};
+	} );
+
+	return { newAttr, isChanged };
+};
+
+/**
  * Replace Block Attribute.
  *
  * This function replaces the block attribute
@@ -67,15 +145,11 @@ addFilter(
 
 		switch ( name ) {
 			case 'core/table':
-				const tableString: string = JSON.stringify( oldAttr ).replace(
+				return replaceTableAttribute(
+					oldAttr,
 					pattern,
 					handleAttributeReplacement
 				);
-
-				return {
-					newAttr: JSON.parse( tableString || '{}' ),
-					isChanged: tableString !== JSON.stringify( oldAttr ),
-				};
 
 			default:
 				const defaultString: string = oldAttr.replace(

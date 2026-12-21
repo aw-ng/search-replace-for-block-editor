@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.12.1
+* Fix: Table block search & replace emptying cells and crashing on JSON characters.
+* Test: Add Playwright e2e automation tests & CI workflow.
+
 ## 1.12.0
 * Fix: Enqueuing editor scripts when loaded as `mu-plugin`.
 * Test: Fix failing Unit tests.

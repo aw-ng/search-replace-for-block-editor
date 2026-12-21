@@ -3,7 +3,7 @@ Contributors: badasswp, rajanand346, jargovi, activist507, gonzomir
 Tags: search, replace, text, block, editor.
 Requires at least: 6.0
 Tested up to: 7.0
-Stable tag: 1.12.0
+Stable tag: 1.12.1
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -63,6 +63,10 @@ Want to add your personal touch? All of our documentation can be found [here](ht
 6. Plugin Options page - Configure default settings for Search and Replace.
 
 == Changelog ==
+
+= 1.12.1 =
+* Fix: Table block search & replace emptying cells and crashing on JSON characters.
+* Test: Add Playwright e2e automation tests & CI workflow.
 
 = 1.12.0 =
 * Fix: Enqueuing editor scripts when loaded as `mu-plugin`.

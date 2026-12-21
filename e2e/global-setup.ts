@@ -1,0 +1,33 @@
+import { request, type FullConfig } from '@playwright/test';
+import { RequestUtils } from '@wordpress/e2e-test-utils-playwright';
+
+import { PLUGIN_SLUG, Srfbe } from './utils/srfbe';
+
+/**
+ * Log in once, store the admin session for every spec, and put the site in a
+ * known state: plugin active, no plugin option (fresh install), no content.
+ */
+async function globalSetup( config: FullConfig ) {
+	const { baseURL, storageState } = config.projects[ 0 ].use;
+	const storageStatePath =
+		typeof storageState === 'string' ? storageState : undefined;
+
+	const requestContext = await request.newContext( { baseURL } );
+	const requestUtils = new RequestUtils( requestContext, {
+		storageStatePath,
+		baseURL,
+	} );
+
+	// Authenticate and save the storage state (cookies + REST nonce).
+	await requestUtils.setupRest();
+
+	await requestUtils.activatePlugin( PLUGIN_SLUG );
+
+	const srfbe = new Srfbe( requestUtils );
+	await srfbe.assertHelperInstalled();
+	await srfbe.resetSite();
+
+	await requestContext.dispose();
+}
+
+export default globalSetup;
